@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Build outputs
+*.exe
+*.spec
+*.ico
+build/
+dist/
+package/
+MANIFEST.sha256
+
+# Local user data & caches (never commit)
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.db
+dev-data/
+tts-cache/
+holo-cache/
+holo-speakers/
+*.tmp
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env*

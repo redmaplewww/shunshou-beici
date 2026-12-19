@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>今日学习 · 顺手背词</title>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <a class="brand" href="#today"><img src="/mark.svg" width="34" height="34" alt="">顺手背词</a>
+      <nav aria-label="主导航">
+        <a href="#today" data-icon="book">今日学习</a>
+        <a href="#books" data-icon="books">单词书</a>
+        <a href="#create" data-icon="music">音乐拾词</a>
+        <a href="#review" data-icon="rotate">复习计划</a>
+        <a href="#mistakes" data-icon="bookmark">错题本</a>
+        <a href="#settings" data-icon="sliders">弹窗设置</a>
+      </nav>
+      <span id="health" role="status">正在连接</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="offline" role="alert" hidden>本地桥接已断开。双击「顺手背词.exe」后本页会自动重连。</div>
+    <div class="heading">
+      <div>
+        <div id="date"></div>
+        <h1 id="title">今日学习</h1>
+      </div>
+      <label class="toggle" id="globalToggle">自动弹词<input type="checkbox" data-pref="auto" disabled><i></i></label>
+    </div>
+
+    <section id="today" class="page" hidden>
+      <div>
+        <article class="sheet" aria-live="polite">
+          <div id="activeCard">
+            <div class="cap sheet-head">
+              <div class="cap cardtag">
+                <span id="kind"></span>
+                <a href="#books" id="currentBook"></a>
+              </div>
+              <div class="head-right">
+                <button type="button" id="masterWord" class="master-chip" title="太简单 / 已掌握，直接标熟 (4 或 S)">熟词</button>
+                <button type="button" id="starWord" class="star-btn" aria-pressed="false" title="收藏单词" aria-label="收藏单词">☆</button>
+                <button type="button" id="exitReview" class="chip-btn" hidden>返回队列</button>
+                <span class="counter" id="number"></span>
+              </div>
+            </div>
+            <div class="mode-switch" id="modeSwitch" role="group" aria-label="练习模式">
+              <button type="button" data-mode="normal" aria-pressed="true">看词</button>
+              <button type="button" data-mode="spell" aria-pressed="false">拼写</button>
+              <button type="button" data-mode="dictation" aria-pressed="false">听写</button>
+              <button type="button" data-mode="cloze" aria-pressed="false">填空</button>
+            </div>
+            <div class="term">
+              <h2 id="word"></h2>
+              <div class="audio">
+                <span id="ipa"></span>
+                <button type="button" id="sound" data-icon="volume" title="播放发音" aria-label="播放发音"></button>
+                <button type="button" id="dictationPlay" class="chip-btn" hidden>重听发音</button>
+              </div>
+              <div id="wordTags" class="word-tags" aria-label="单词标签" hidden></div>
+              <form id="tagForm" class="tag-editor" hidden>
+                <div id="userChips" class="user-chips"></div>
+                <div class="tag-add-row">
+                  <input id="tagInput" type="text" maxlength="16" placeholder="添加自定义标签，回车保存" aria-label="添加自定义标签" autocomplete="off">
+                  <button type="submit" class="chip-btn">添加</button>
+                </div>
+              </form>
+            </div>
+            <div class="context">
+              <div class="context-inner">
+                <p id="sample"></p>
+                <div class="sample-meta">
+                  <p id="sampleSource" hidden></p>
+                  <div id="exampleTools" class="example-tools" hidden>
+                    <button type="button" id="examplePrev" class="chip-btn" aria-label="上一条例句" title="上一条例句" hidden>‹</button>
+                    <span id="exampleCounter" class="example-counter" hidden></span>
+                    <button type="button" id="exampleNext" class="chip-btn" aria-label="下一条例句" title="下一条例句" hidden>›</button>
+                    <button type="button" id="readExample" class="chip-btn" title="朗读整句例句">朗读例句</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="practicePrompt" class="practice-prompt" hidden></div>
+            <div id="practiceBox" class="practice-box" hidden>
+              <label class="sr-only" for="answerInput">输入答案</label>
+              <div class="practice-row">
+                <input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入答案后按 Enter 检查">
+                <button type="button" id="hintLetter" class="chip-btn" hidden>首字母提示</button>
+                <button type="button" id="checkAnswer" class="primary compact">检查</button>
+                <button type="button" id="showAnswer" class="chip-btn" hidden>查看答案</button>
+              </div>
+              <p id="answerVerdict" class="answer-verdict" role="status" hidden></p>
+            </div>
+            <div id="solution" hidden>
+              <div id="rubyWrap" class="ruby-wrap" hidden><ruby id="rubyTerm" lang="ja"></ruby></div>
+              <div class="meaning"><span id="pos"></span><b id="meaning"></b></div>
+              <p id="gloss"></p>
+              <div id="grades">
+                <button type="button" data-grade="again">再看 <small></small></button>
+                <button type="button" data-grade="hard">模糊 <small></small></button>
+                <button type="button" data-grade="known">记住了 <small></small></button>
+              </div>
+            </div>
+            <button type="button" class="primary" id="reveal">查看释义 <kbd>Space</kbd></button>
+          </div>
+          <div id="complete" class="empty" hidden>
+            <h2 id="completeTitle">这一轮学完了</h2>
+            <p id="nextTime"></p>
+            <div class="empty-actions">
+              <a href="#review" class="action-link">查看复习计划</a>
+              <a href="#books" class="action-link secondary-link">换书或调整范围</a>
+            </div>
+          </div>
+        </article>
+        <div class="keys">
+          <span><kbd>空格</kbd> / <kbd>Enter</kbd> 查看释义</span>
+          <span><kbd>R</kbd> 发音</span>
+          <span><kbd>1</kbd> 再看</span>
+          <span><kbd>2</kbd> 模糊</span>
+          <span><kbd>3</kbd> 记住了</span>
+          <span><kbd>4</kbd> / <kbd>S</kbd> 熟词</span>
+          <span id="escHint" hidden><kbd>Esc</kbd> 返回队列</span>
+        </div>
+      </div>
+
+      <aside>
+        <article class="summary">
+          <div class="cap"><h2>学习进度</h2><span id="streak"></span></div>
+          <div class="goal-row" id="goalRow">
+            <svg id="goalRing" class="goal-ring" width="46" height="46" viewBox="0 0 46 46" role="img" aria-label="今日目标进度">
+              <circle class="goal-track" cx="23" cy="23" r="18"></circle>
+              <circle id="goalProgress" class="goal-value" cx="23" cy="23" r="18"></circle>
+            </svg>
+            <div class="goal-copy"><b id="dailyGoalText">0 / 20</b><small>每日目标</small></div>
+          </div>
+          <div class="numbers">
+            <div><b id="learned"></b>今日已学</div>
+            <a href="#review"><b id="due"></b>到期复习</a>
+            <a href="#mistakes"><b id="wrong"></b>待巩固</a>
+          </div>
+          <div class="cap deck"><a id="deckTitle" href="#books"></a><span id="progressText"></span></div>
+          <progress id="progress" value="0" max="60" aria-label="词库学习进度"></progress>
+          <div class="cap subdeck"><span id="deckRange"></span><a href="#books" class="link" id="switchDeckLink">换书 / 范围 →</a></div>
+        </article>
+        <article class="agents">
+          <div class="cap"><h2>Agent 窗口</h2><a href="#settings" class="link">设置</a></div>
+          <div id="sourceList"></div>
+          <p id="rule"></p>
+        </article>
+      </aside>
+    </section>
+
+    <section id="books" class="page" hidden>
+      <div class="book-tabs" role="tablist" aria-label="词书分类">
+        <button type="button" role="tab" id="tab-library" data-book-tab="library" aria-selected="true" tabindex="0">词书库</button>
+        <button type="button" role="tab" id="tab-mine" data-book-tab="mine" aria-selected="false" tabindex="-1">我的词书</button>
+      </div>
+
+      <div id="libraryPanel" role="tabpanel" aria-labelledby="tab-library">
+        <article class="shelf">
+          <div class="cap shelf-head">
+            <div class="languages" role="group" aria-label="词书语言">
+              <button type="button" data-lang="en">英语</button>
+              <button type="button" data-lang="ja">日语</button>
+            </div>
+            <a class="source" href="/sources.txt" target="_blank" rel="noopener">词库来源与许可 ↗</a>
+          </div>
+          <div id="library" role="group" aria-label="选一本词书"></div>
+          <p id="bookNote"></p>
+        </article>
+
+        <article class="plan">
+          <div class="cap plan-head"><h2 id="planTitle"></h2><span class="count" id="size"></span></div>
+          <form id="configure">
+            <div class="cap rangeLabel">
+              <h3>学习范围</h3>
+              <select id="blocks" aria-label="快捷分组"></select>
+            </div>
+            <div class="range">
+              <label for="first">从第 <input id="first" type="number" inputmode="numeric" min="1" required aria-label="起始序号"> 词</label>
+              <span class="range-sep">至</span>
+              <label for="last">第 <input id="last" type="number" inputmode="numeric" min="1" required aria-label="结束序号"> 词</label>
+            </div>
+            <div class="cap ordering">
+              <h3>新词顺序</h3>
+              <div class="languages">
+                <button type="button" data-order="normal">顺序</button>
+                <button type="button" data-order="random">乱序</button>
+              </div>
+            </div>
+            <div id="rangeText" role="status"></div>
+            <button type="submit" class="primary" id="saveBook">保存并开始学习</button>
+          </form>
+          <p class="plan-note">学习页和 Agent 词卡共用这份范围。优先复习到期词，换书会保留原进度。</p>
+          <div class="preview">
+            <div class="cap preview-head">
+              <h3>范围预览</h3>
+              <input type="search" placeholder="查单词、读音或释义" id="filter" aria-label="查询范围内的词" maxlength="64">
+            </div>
+            <div id="examples"></div>
+            <div class="cap pages">
+              <button type="button" id="prev" aria-label="预览上一页">←</button>
+              <span id="page"></span>
+              <button type="button" id="next" aria-label="预览下一页">→</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="myBooksPanel" role="tabpanel" aria-labelledby="tab-mine" hidden>
+        <div class="my-books-shelf">
+          <article class="shelf">
+            <div class="cap shelf-head">
+              <div class="head-inline">
+                <h2>已制作的词书</h2>
+                <span class="count" id="bookCount"></span>
+              </div>
+              <button type="button" class="chip-btn" id="goCreateBook">+ 音乐拾词</button>
+            </div>
+            <div id="bookList" class="my-library" role="group" aria-label="我的词书列表"></div>
+            <div id="myBooksEmpty" class="empty" hidden>
+              <p>还没有制作过歌单词书。</p>
+              <div class="empty-actions">
+                <button type="button" class="action-link" id="emptyCreateBook">去音乐拾词</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="plan" id="bookDetailCard">
+            <div id="bookDetailEmpty" class="empty">
+              <p>在左侧选择一本词书，即可查看词条、调整跳过难度并开始学习。</p>
+            </div>
+            <div id="bookDetail" hidden>
+              <div class="cap detail-head">
+                <h2 id="bookTitle"></h2>
+                <span class="count" id="detailWordCount"></span>
+              </div>
+              <p id="bookInfo"></p>
+              <div class="detail-actions">
+                <button type="button" class="primary" id="learnPlaylist">去学习这本书</button>
+                <div class="detail-sub-actions">
+                  <button type="button" id="togglePriority"></button>
+                  <button type="button" id="deletePlaylist" class="btn-danger-soft">删除词书</button>
+                </div>
+              </div>
+              <div class="export-tools" id="playlistExport">
+                <span>导出当前词书</span>
+                <button type="button" class="chip-btn" data-playlist-export="anki">Anki TXT</button>
+                <button type="button" class="chip-btn" data-playlist-export="csv">CSV</button>
+                <button type="button" class="chip-btn" data-playlist-export="md">Markdown</button>
+              </div>
+              <div class="skip-panel">
+                <h3>难度过滤</h3>
+                <div class="skip-grid">
+                  <label id="skipJaWrap" for="skipJa" hidden>
+                    <span>日语跳过</span>
+                    <select id="skipJa">
+                      <option value="0">不跳过</option>
+                      <option value="1">N5 及以下</option>
+                      <option value="2">N4 及以下</option>
+                      <option value="3">N3 及以下</option>
+                      <option value="4">N2 及以下</option>
+                    </select>
+                  </label>
+                  <label id="skipEnWrap" for="skipEn" hidden>
+                    <span>英语跳过</span>
+                    <select id="skipEn">
+                      <option value="0">不跳过</option>
+                      <option value="1">基础（CET-4）</option>
+                      <option value="2">中级及以下（CET-6 / 考研）</option>
+                      <option value="3">进阶及以下（仅保留高阶）</option>
+                    </select>
+                  </label>
+                </div>
+                <p id="skipHint" class="skip-hint"></p>
+                <div id="tagSummary" class="tag-summary" hidden></div>
+              </div>
+              <div class="playlist-tools">
+                <input type="search" id="playlistFilter" placeholder="筛查词条、读音、释义或歌名" aria-label="筛查歌单词条" maxlength="64">
+                <div class="playlist-tool-row">
+                  <span id="wordCount"></span>
+                  <button type="button" class="chip-btn" id="starFilterBtn" aria-pressed="false" title="只看收藏单词">☆ 收藏</button>
+                </div>
+              </div>
+              <ol id="bookWords"></ol>
+              <div class="cap pages playlist-pages">
+                <button id="wordPrev" type="button" aria-label="上一页">上一页</button>
+                <span id="wordPage"></span>
+                <button id="wordNext" type="button" aria-label="下一页">下一页</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="create" class="page" hidden>
+        <div class="create-grid">
+          <article>
+            <h2>从网易云歌单制作</h2>
+            <p class="lead">粘贴歌单链接，自动读取歌曲和歌词并提取词条。完成后自动加入「我的词书」。</p>
+            <form id="neteaseForm" class="create-form">
+              <label for="neteaseUrl">网易云歌单链接</label>
+              <input id="neteaseUrl" type="url" inputmode="url" placeholder="https://music.163.com/#/playlist?id=..." autocomplete="off">
+              <label for="neteaseLanguage">提取语言</label>
+              <select id="neteaseLanguage">
+                <option value="both">日语和英语</option>
+                <option value="ja">仅日语</option>
+                <option value="en">仅英语</option>
+              </select>
+              <button class="primary" type="submit" id="importNetease" disabled>导入网易云歌单</button>
+              <p id="neteaseResult" class="import-result" role="status" hidden></p>
+            </form>
+          </article>
+
+          <article>
+            <h2>从本地歌词制作</h2>
+            <p class="lead">支持 M3U、M3U8、JSON、CSV、LRC、TXT 文件，也可直接选择包含 LRC 歌词的文件夹。</p>
+            <form id="playlistForm" class="create-form">
+              <label for="bookName">词书名称 <small>选填</small></label>
+              <input id="bookName" type="text" maxlength="80" placeholder="默认使用歌单名称">
+              <label for="bookLanguage">提取语言</label>
+              <select id="bookLanguage">
+                <option value="both">日语和英语</option>
+                <option value="ja">仅日语</option>
+                <option value="en">仅英语</option>
+              </select>
+              <label for="bookFiles">歌单和歌词文件</label>
+              <input id="bookFiles" type="file" accept=".m3u,.m3u8,.json,.csv,.lrc,.txt" multiple>
+              <label for="bookFolder">或从文件夹选择 LRC 歌词</label>
+              <input id="bookFolder" type="file" webkitdirectory multiple>
+              <button type="submit" class="primary" id="importBook" disabled>制作词书</button>
+              <p id="importResult" class="import-result" role="status" hidden></p>
+            </form>
+          </article>
+
+          <article>
+            <h2>从文本 / 字幕提取</h2>
+            <p class="lead">粘贴台词、文章或字幕文本，自动抽取生词并加入「我的词书」。</p>
+            <form id="textForm" class="create-form">
+              <label for="textBookName">词书名称 <small>选填</small></label>
+              <input id="textBookName" type="text" maxlength="80" placeholder="默认使用文本书名">
+              <label for="textLanguage">提取语言</label>
+              <select id="textLanguage">
+                <option value="both">日语和英语</option>
+                <option value="ja">仅日语</option>
+                <option value="en">仅英语</option>
+              </select>
+              <label for="textContent">文本内容 <small>上限 1 MB</small></label>
+              <textarea id="textContent" rows="7" maxlength="1048576" placeholder="粘贴英语或日语文本、台词或字幕…" aria-label="待提取文本"></textarea>
+              <button type="submit" class="primary" id="extractTextBtn" disabled>提取生词</button>
+              <p id="textResult" class="import-result" role="status" hidden></p>
+            </form>
+          </article>
+        </div>
+    </section>
+
+    <section id="review" class="page two" hidden>
+      <article>
+        <div class="cap list-head">
+          <div class="head-inline">
+            <h2>复习队列</h2>
+            <span class="count" id="reviewCount"></span>
+          </div>
+          <button type="button" class="chip-btn" id="reviewMeanings" aria-pressed="false">显示释义</button>
+        </div>
+        <div id="reviewFilters" class="filter-chips" role="group" aria-label="筛选复习队列"></div>
+        <div id="reviewList"></div>
+      </article>
+      <article>
+        <h2>记忆曲线</h2>
+        <p>连续选「记住了」，下次复习的间隔会逐渐变长。</p>
+        <div class="chart" role="img" aria-label="间隔依次为 1、3、7、14、30、60 天"></div>
+        <p>选「再看」后 10 分钟复习，重新从第一阶段开始。选「模糊」后 1 天复习，阶段回退一级。</p>
+      </article>
+      <article class="heatmap-card">
+        <div class="cap list-head">
+          <h2>近 12 周学习热力图</h2>
+          <span id="heatmapSummary" class="count"></span>
+        </div>
+        <div id="heatmap" class="heatmap" role="img" aria-label="近 12 周每日学习热力图"></div>
+      </article>
+      <article class="forecast-card">
+        <div class="cap list-head">
+          <h2>未来 7 天待复习预警</h2>
+        </div>
+        <div id="forecast" class="forecast" role="group" aria-label="未来 7 天待复习词数"></div>
+      </article>
+      <article class="mastered-card">
+        <div class="cap list-head">
+          <div class="head-inline">
+            <h2>已斩词</h2>
+            <span id="masteredCount" class="count"></span>
+          </div>
+        </div>
+        <p>标记为熟词的词条不再进入学习队列，可随时恢复学习。</p>
+        <div id="masteredList"></div>
+      </article>
+    </section>
+
+    <section id="mistakes" class="page" hidden>
+      <article>
+        <div class="cap list-head">
+          <div class="head-inline">
+            <h2>需要巩固的词</h2>
+            <span id="mistakeCount" class="count"></span>
+          </div>
+          <button type="button" class="chip-btn" id="mistakeMeanings" aria-pressed="false">显示释义</button>
+        </div>
+        <p>选「再看」自动加入，连续两次选「记住了」移出。</p>
+        <div id="mistakeFilters" class="filter-chips" role="group" aria-label="筛选错题"></div>
+        <div class="export-tools mistake-export" aria-label="导出错题">
+          <span>导出错题本</span>
+          <a class="chip-btn" href="/export?scope=mistakes&amp;format=anki">Anki TXT</a>
+          <a class="chip-btn" href="/export?scope=mistakes&amp;format=csv">CSV</a>
+          <a class="chip-btn" href="/export?scope=mistakes&amp;format=md">Markdown</a>
+        </div>
+        <div id="mistakeList"></div>
+      </article>
+    </section>
+
+    <section id="settings" class="page two" hidden>
+      <article>
+        <h2>自动弹词</h2>
+        <p>在当前会话发送消息后，Agent 开始工作时自动弹出词卡。词卡贴在输入框上方，切换会话或应用时收起。</p>
+        <label class="setting toggle">AGY / Antigravity<input type="checkbox" data-pref="agy"><i></i></label>
+        <label class="setting toggle">ZCode<input type="checkbox" data-pref="zcode"><i></i></label>
+        <label class="setting toggle">词卡滑入动画<input type="checkbox" data-pref="motion"><i></i></label>
+        <p>动画跟随 Windows 动画效果设置，关闭后词卡直接显示。</p>
+        <p>每条新消息提醒一次，工具调用和重试不重复提醒。关闭自动弹词后，仍能手动在 Agent 中背词。</p>
+        <div class="pref-row">
+          <label for="dailyGoal">每日目标 <small>1–500 词</small></label>
+          <input id="dailyGoal" type="number" min="1" max="500" step="1" inputmode="numeric" aria-label="每日目标">
+        </div>
+        <div class="pref-row">
+          <label for="studyMode">默认练习模式</label>
+          <select id="studyMode" aria-label="默认练习模式">
+            <option value="normal">看词</option>
+            <option value="spell">拼写</option>
+            <option value="dictation">听写</option>
+            <option value="cloze">例句填空</option>
+          </select>
+        </div>
+        <div class="export-panel">
+          <h3>导出学习数据</h3>
+          <div class="export-row">
+            <select id="exportScope" aria-label="导出范围">
+              <option value="mistakes">错题本</option>
+              <option value="starred">收藏单词</option>
+              <option value="mastered">已斩词</option>
+              <option value="all">当前学习范围</option>
+            </select>
+            <div class="export-tools">
+              <button type="button" class="chip-btn" data-export-format="anki">Anki TXT</button>
+              <button type="button" class="chip-btn" data-export-format="csv">CSV</button>
+              <button type="button" class="chip-btn" data-export-format="md">Markdown</button>
+            </div>
+          </div>
+        </div>
+        <div class="runtime-box" id="runtimeInfo" aria-live="polite"></div>
+      </article>
+      <article>
+        <h2>本机活动</h2>
+        <div id="events"></div>
+        <p>状态来自 AGY 会话状态库和 ZCode 任务日志。这里只显示状态与词卡动作，学习记录保存在这台电脑上。</p>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="confirmDeleteDialog" closedby="any" aria-labelledby="confirmDeleteTitle">
+    <h2 id="confirmDeleteTitle">删除词书？</h2>
+    <p id="confirmDeleteText"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="dialog-btn" autofocus>取消</button>
+      <button type="submit" value="confirm" class="dialog-btn danger">删除</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

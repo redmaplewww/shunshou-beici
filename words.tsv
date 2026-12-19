@@ -1,0 +1,61 @@
+word	ipa	pos	meaning	example
+nuance	/ˈnuːɑːns/	n.	细微差别	The test misses a subtle nuance in how browsers handle redirects.
+coherent	/koʊˈhɪrənt/	adj.	连贯的，条理清楚的	We turned the notes into a coherent plan.
+trade-off	/ˈtreɪd ɔːf/	n.	权衡，取舍	There is a trade-off between speed and accuracy.
+iterate	/ˈɪtəreɪt/	v.	迭代，反复改进	We can iterate on the prototype after the first demo.
+friction	/ˈfrɪkʃən/	n.	阻力，摩擦	A shorter form reduces friction during sign-up.
+latency	/ˈleɪtənsi/	n.	延迟	The new cache cuts network latency in half.
+robust	/roʊˈbʌst/	adj.	稳健的，耐用的	A robust parser handles incomplete input.
+fallback	/ˈfɔːlbæk/	n.	备用方案	Keep a local copy as a fallback.
+retrieve	/rɪˈtriːv/	v.	取回，检索	Use the key to retrieve the original value.
+constraint	/kənˈstreɪnt/	n.	限制条件，约束	Memory is the main constraint on mobile devices.
+ambiguous	/æmˈbɪɡjuəs/	adj.	含义不明确的	An ambiguous name can hide a bug.
+trigger	/ˈtrɪɡər/	v.	触发，引起	One bad request can trigger several retries.
+resolve	/rɪˈzɑːlv/	v.	解决，解析	Please resolve the conflict before merging.
+redundant	/rɪˈdʌndənt/	adj.	多余的，冗余的	Remove the redundant check inside the loop.
+persist	/pərˈsɪst/	v.	持续，持久保存	The settings persist across restarts.
+verify	/ˈverɪfaɪ/	v.	核实，验证	The client must verify the signature.
+scope	/skoʊp/	n.	范围，作用域	The variable is outside the scope of this function.
+concise	/kənˈsaɪs/	adj.	简明的	Keep the error message concise.
+derive	/dɪˈraɪv/	v.	推导出，获得	We derive the file name from the title.
+explicit	/ɪkˈsplɪsɪt/	adj.	明确的，显式的	The change requires explicit approval.
+implicit	/ɪmˈplɪsɪt/	adj.	隐含的，隐式的	An implicit conversion can lose precision.
+bottleneck	/ˈbɑːtlnek/	n.	瓶颈	The disk became a bottleneck under load.
+throttle	/ˈθrɑːtl/	v.	限制速率	The server may throttle frequent requests.
+concurrent	/kənˈkɜːrənt/	adj.	并发的，同时发生的	This queue supports concurrent writes.
+isolate	/ˈaɪsəleɪt/	v.	隔离，单独定位	A small example helps isolate the failure.
+refine	/rɪˈfaɪn/	v.	改进，完善	We used feedback to refine the design.
+stale	/steɪl/	adj.	过期的，陈旧的	A stale cache can show the wrong price.
+reliable	/rɪˈlaɪəbl/	adj.	可靠的	The second signal is more reliable.
+reproduce	/ˌriːprəˈduːs/	v.	重现，复现	Can you reproduce the bug on Windows?
+dependency	/dɪˈpendənsi/	n.	依赖项，依赖关系	The update removes a large dependency.
+allocate	/ˈæləkeɪt/	v.	分配	We allocate a buffer for each stream.
+retry	/ˌriːˈtraɪ/	v.	重试	Wait a few seconds before you retry the upload.
+rollback	/ˈroʊlbæk/	n.	回滚，撤销变更	We tested the rollback before deployment.
+graceful	/ˈɡreɪsfəl/	adj.	平稳的，优雅的	A graceful shutdown gives each task time to finish.
+overhead	/ˈoʊvərhed/	n.	额外开销	Batching reduces the overhead of opening files.
+threshold	/ˈθreʃhoʊld/	n.	阈值，临界点	Send an alert when usage crosses the threshold.
+poll	/poʊl/	v.	轮询，定时查询	The client will poll the server once a minute.
+inspect	/ɪnˈspekt/	v.	检查，查看	You can inspect the layout in the browser.
+defer	/dɪˈfɜːr/	v.	推迟，延后执行	We defer image loading until the page is visible.
+mutable	/ˈmjuːtəbl/	adj.	可变的	Avoid sharing mutable state between threads.
+consistent	/kənˈsɪstənt/	adj.	一致的，稳定的	Keep the button labels consistent across views.
+intermittent	/ˌɪntərˈmɪtənt/	adj.	间歇发生的	The logs revealed an intermittent connection issue.
+assumption	/əˈsʌmpʃən/	n.	假设，前提	The code relies on a false assumption about time zones.
+precision	/prɪˈsɪʒən/	n.	精度，精确性	Rounding too early reduces precision.
+compatible	/kəmˈpætəbəl/	adj.	兼容的	This release is compatible with older clients.
+deprecated	/ˈdeprəkeɪtɪd/	adj.	已弃用的	The compiler warns about a deprecated method.
+expose	/ɪkˈspoʊz/	v.	开放，暴露	The library will expose a smaller public API.
+override	/ˌoʊvərˈraɪd/	v.	覆盖，重写	A local setting can override the default.
+dispatch	/dɪˈspætʃ/	v.	分发，派遣	The router will dispatch each request to a handler.
+payload	/ˈpeɪloʊd/	n.	有效载荷，消息主体	The request payload contains three fields.
+suspend	/səˈspend/	v.	暂停，挂起	We suspend the timer when the tab is hidden.
+resume	/rɪˈzuːm/	v.	恢复，继续	The download will resume when the network returns.
+prune	/pruːn/	v.	修剪，清理	We prune old entries to save space.
+sparse	/spɑːrs/	adj.	稀疏的	Most entries in a sparse matrix are zero.
+deterministic	/dɪˌtɜːrmɪˈnɪstɪk/	adj.	确定性的	A fixed seed makes this test deterministic.
+durable	/ˈdʊrəbəl/	adj.	持久的，耐用的	The worker writes each result to durable storage.
+snapshot	/ˈsnæpʃɑːt/	n.	快照	Save a snapshot before editing the data.
+enforce	/ɪnˈfɔːrs/	v.	强制执行	The server must enforce the same rules.
+diagnose	/ˌdaɪəɡˈnoʊs/	v.	诊断，查明原因	A trace can help diagnose a slow query.
+negligible	/ˈneɡlɪdʒəbl/	adj.	微不足道的	The extra cost is negligible for small files.
